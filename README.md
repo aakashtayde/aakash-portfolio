@@ -22,5 +22,5 @@ Hosted on Netlify. Build command: `npm run build`, publish directory: `dist`.
 
 ## Contact
 
-- GitHub: https://github.com/aakashtayade
+- GitHub: https://github.com/aakashtayde
 - LinkedIn: https://www.linkedin.com/in/aakashtayade

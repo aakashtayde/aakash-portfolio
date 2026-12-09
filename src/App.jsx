@@ -1,6 +1,6 @@
 import HeroCharacter from "./components/HeroCharacter";
 
-const GITHUB = "https://github.com/aakashtayade";
+const GITHUB = "https://github.com/aakashtayde";
 const LINKEDIN = "https://www.linkedin.com/in/aakashtayade";
 const EMAIL = "taydeaakash319@gmail.com";
 
