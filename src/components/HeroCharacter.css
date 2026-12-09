@@ -1,0 +1,205 @@
+/* -----------------------------------------------------------------------
+   Design tokens
+   Palette is pulled directly from the character video's background so the
+   canvas sits inside the page with no visible seam or frame.
+   ----------------------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,380;9..144,460;9..144,560&family=Inter:wght@400;500&display=swap");
+
+.hero {
+  --red: #c9221e;
+  --red-deep: #6e100d;
+  --ink: #1c1210;
+  --bone: #f5ece1;
+  --brass: #c9a15a;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  position: relative;
+  min-height: 100svh;
+  background: var(--red);
+  color: var(--bone);
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+/* Fine grain texture -- the one restrained "extra" touch. Kept subtle. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'>\
+<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter>\
+<rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+}
+
+.hero__topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem) 0;
+}
+
+.hero__mark {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 460;
+  letter-spacing: 0.01em;
+}
+
+.hero__nav {
+  display: flex;
+  gap: clamp(1.25rem, 2vw, 2rem);
+}
+
+.hero__nav a {
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.hero__nav a:hover,
+.hero__nav a:focus-visible {
+  opacity: 1;
+}
+
+.hero__nav a:focus-visible {
+  outline: 1px solid var(--brass);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: calc(100svh - 5rem);
+}
+
+.hero__copy {
+  padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 1rem;
+  max-width: 40rem;
+}
+
+.hero__headline {
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.25rem;
+}
+
+.hero__lede {
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.55;
+  max-width: 40ch;
+  color: var(--bone);
+  opacity: 0.88;
+  margin: 0 0 1.75rem;
+}
+
+.hero__cta {
+  display: inline-block;
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 1rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--brass);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  border-color: var(--bone);
+}
+
+.hero__cta:focus-visible {
+  outline: 1px solid var(--brass);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.hero__figure {
+  position: relative;
+  min-height: 46vh;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Same red as the page: if a frame fails to load, no seam is visible. */
+  background: var(--red);
+}
+
+.hero__scrollcue {
+  position: absolute;
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: 1.5rem;
+  z-index: 2;
+}
+
+.hero__scrollcue span {
+  display: block;
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(to bottom, var(--brass), transparent);
+  animation: hero-scroll-cue 2.2s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-cue {
+  0% {
+    transform: scaleY(0.4);
+    transform-origin: top;
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.4);
+    transform-origin: bottom;
+    opacity: 0.4;
+  }
+}
+
+/* Desktop: asymmetric split, character bleeds to the right edge */
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 0.85fr 1fr;
+    grid-template-rows: 1fr;
+    align-items: center;
+  }
+
+  .hero__copy {
+    padding-right: 2rem;
+  }
+
+  .hero__figure {
+    min-height: 100%;
+    height: calc(100svh - 5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scrollcue span {
+    animation: none;
+  }
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; align-items: center; }
